@@ -1,0 +1,27 @@
+import starlight from '@astrojs/starlight'
+import { defineConfig } from 'astro/config'
+
+export default defineConfig({
+  site: 'https://learn.biodatum.io',
+  integrations: [
+    starlight({
+      title: 'Biodatum Learn',
+      favicon: '/favicon.svg',
+      customCss: ['./src/styles/brand.css'],
+      social: [{ icon: 'github', label: 'Source', href: 'https://github.com/biodatum/learn' }],
+      sidebar: [
+        { label: 'Start', link: '/' },
+        { label: 'fastp', items: [{ label: 'About the tool', link: '/tools/fastp/' }, { label: 'Tutorial', link: '/tools/fastp/tutorial/' }] },
+        {
+          label: 'Biodatum',
+          items: [
+            { label: 'biodatum.io', link: 'https://biodatum.io/' },
+            { label: 'Pipeline Builder', link: 'https://builder.biodatum.io/' },
+            { label: 'Impressum', link: 'https://biodatum.io/#/impressum' },
+            { label: 'Datenschutz', link: 'https://biodatum.io/#/datenschutz' },
+          ],
+        },
+      ],
+    }),
+  ],
+})

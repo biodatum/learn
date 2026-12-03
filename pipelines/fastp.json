@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "fastp-tutorial",
+  "description": "Tutorial: trim and filter short reads with fastp.",
+  "nodes": [
+    {
+      "id": "samples",
+      "type": "samples",
+      "columns": [
+        "reads"
+      ]
+    },
+    {
+      "id": "fastp",
+      "type": "module",
+      "module": "nf-core/fastp"
+    }
+  ],
+  "edges": [
+    {
+      "from": "samples.reads",
+      "to": "fastp.reads"
+    }
+  ]
+}

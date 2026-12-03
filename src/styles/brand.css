@@ -1,0 +1,3 @@
+/* Biodatum teal, as on biodatum.io and the Pipeline Builder */
+:root { --sl-color-accent-low: #0b3b37; --sl-color-accent: #0f766e; --sl-color-accent-high: #99f6e4; }
+:root[data-theme='light'] { --sl-color-accent-low: #e6f4f1; --sl-color-accent: #0f766e; --sl-color-accent-high: #0b5c56; }

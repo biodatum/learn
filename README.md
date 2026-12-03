@@ -1,2 +1,30 @@
-# learn
-Biodatum's bioinformatics tutorials 
+# Biodatum Learn
+
+Tutorials on genomics tools: https://learn.biodatum.io (in development).
+
+## Use
+```
+npm ci
+npm run fetch        # the Pipeline Builder at the commit in builder.json, with its module files
+npm run reference    # rewrite the generated parts of the tool pages
+npm run dev          # http://localhost:4321
+npm run build        # static site in dist/
+```
+Node >= 22.18. Astro 6 / Starlight 0.38 are pinned (newer Astro needs a newer Node).
+
+## Layout
+| Path | Content |
+|---|---|
+| `src/content/docs/tools/<tool>/index.md` | tool page: When to use it, When not to use it, Reference (generated), Inputs and outputs, How to read the output, Common pitfalls |
+| `src/content/docs/tools/<tool>/tutorial.md` | by hand first, then the same step in Nextflow, then change one setting |
+| `pipelines/<tool>.json` | the tutorial's pipeline |
+| `builder.json` | pinned commit of the Pipeline Builder |
+
+## Checks
+- `node tests/tutorial.ts src/content/docs/tools/fastp/tutorial.md <empty dir>` (fastp 1.4.0 on PATH): runs the ```` ```bash run ```` blocks and compares the ```` ```text expect ```` blocks.
+- `NXF=nextflow tests/run-pipeline.sh <run dir> fastp`: runs the tutorial pipeline for real.
+- Not checked automatically: install commands, the comparison between the two parts and the clicks in the builder.
+- 2026-12-03 (fastp): tutorial commands and outputs matched; reads trimmed by hand and by the pipeline were identical.
+
+## Rules
+Public data only.
