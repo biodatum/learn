@@ -11,3 +11,6 @@ These pages are new and change often. Check commands and settings before you rel
 
 ## Available
 - [fastp](/tools/fastp/): trim and filter short reads, with a [tutorial](/tools/fastp/tutorial/).
+
+## Licence
+The text is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse it, and credit Biodatum Learn. Code, including the commands you copy, is [MIT](https://github.com/biodatum/learn/blob/main/LICENSE-MIT). The tools and test data keep their own licences.

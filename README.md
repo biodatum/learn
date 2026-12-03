@@ -26,5 +26,8 @@ Node >= 22.18. Astro 6 / Starlight 0.38 are pinned (newer Astro needs a newer No
 - Not checked automatically: install commands, the comparison between the two parts and the clicks in the builder.
 - 2026-12-03 (fastp): tutorial commands and outputs matched; reads trimmed by hand and by the pipeline were identical.
 
+## Licence
+Text: CC BY 4.0. Code: MIT. See `LICENSE`.
+
 ## Rules
 Public data only.
