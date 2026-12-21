@@ -21,8 +21,11 @@ Node >= 22.18. Astro 6 / Starlight 0.38 are pinned (newer Astro needs a newer No
 | `builder.json` | pinned commit of the Pipeline Builder |
 
 ## Checks
-- `node tests/tutorial.ts src/content/docs/tools/fastp/tutorial.md <empty dir>` (fastp 1.4.0 on PATH): runs the ```` ```bash run ```` blocks and compares the ```` ```text expect ```` blocks.
+- `node tests/tutorial.ts src/content/docs/tools/fastp/tutorial.md <empty dir>` (the tutorial's tools on PATH): runs the ```` ```bash run ```` blocks and compares the ```` ```text expect ```` blocks.
 - `NXF=nextflow tests/run-pipeline.sh <run dir> fastp`: runs the tutorial pipeline for real.
+- 2026-12-03 (bwa-mem, haplotypecaller): outputs repeated in fresh folders; alignments and variant calls identical by hand and by pipeline, also with the changed setting. Tools came from the pipelines' environments (bcftools 1.22 from a local one); the `mamba create` lines were only dry-run.
+- These two need the builder's public-data input, which the pin in `builder.json` includes since 2026-12-21 (builder 586987f); `BUILDER_DIR=<builder checkout>` still works for unpublished builder changes.
+- Their data is read from Genome in a Bottle's public copy on Amazon S3; if the files move, the tutorials break.
 - Not checked automatically: install commands, the comparison between the two parts and the clicks in the builder.
 - 2026-12-03 (fastp): tutorial commands and outputs matched; reads trimmed by hand and by the pipeline were identical.
 

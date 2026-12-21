@@ -4,11 +4,15 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
-const builder = join(root, '.cache', 'builder')
+// BUILDER_DIR: use a local copy of the builder (for work that is not published yet) instead of the pinned one.
+const builder = process.env.BUILDER_DIR ?? join(root, '.cache', 'builder')
 const { script } = await import(join(builder, 'src/generator/commands.ts'))
 const { loadCatalogue, loadSources } = await import(join(builder, 'src/load.ts'))
 
-const PAGES = [{ module: 'nf-core/fastp', pipeline: 'pipelines/fastp.json', page: 'src/content/docs/tools/fastp/index.md' }]
+const PAGES = ['fastp:nf-core/fastp', 'bwa-mem:nf-core/bwa/mem', 'haplotypecaller:nf-core/gatk4/haplotypecaller'].map((entry) => {
+  const [name, module] = entry.split(':')
+  return { module, pipeline: `pipelines/${name}.json`, page: `src/content/docs/tools/${name}/index.md` }
+})
 
 for (const { module, pipeline, page } of PAGES) {
   const spec = loadCatalogue()[module]
@@ -18,6 +22,8 @@ for (const { module, pipeline, page } of PAGES) {
   const source = loadSources()[org]
   const command: string[] = script(JSON.parse(readFileSync(join(root, pipeline), 'utf8')), loadCatalogue()).split('\n')
   const start = command.findIndex((line) => line.startsWith('# ') && line.includes(module))
+  // up to the next step, if the pipeline has more
+  const next = command.findIndex((line, i) => i > start && /^# [a-z0-9_]+: /.test(line))
   const options: { label: string; flag: string; default: unknown; help: string }[] = spec.options ?? []
 
   const generated = `| | |
@@ -35,7 +41,7 @@ ${options.map((o) => `| ${o.label} | \`${o.flag}\` | ${o.default === false ? 'of
 
 ### Command the pipeline runs (default settings)
 \`\`\`bash
-${command.slice(start + 1).join('\n').trim()}
+${command.slice(start + 1, next < 0 ? undefined : next).join('\n').trim()}
 \`\`\``
 
   const path = join(root, page)
