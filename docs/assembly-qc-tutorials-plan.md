@@ -21,3 +21,9 @@ On small data yak may warn "failed to estimate the calibrated QV" (human 200 kb 
 1. Builder: public dataset `ecoli` (reads, long_reads, reference, damaged assembly) as a node or `public` option; local modules for the ENA/NCBI downloads (md5 check) and the damage script; generator, validator, editor, tests, Tested records.
 2. Learn: three tool pages + tutorials (by hand, Nextflow, change one setting), `pipelines/<tool>.json`, `PAGES` in `scripts/tool-reference.ts`, links in the builder's `catalogue/learn.json`.
 3. yak `-b32` (not the default 37, which needs 16 GB); keep the tutorial on a laptop (< 2 GB RAM).
+
+## Status 2026-12-21 (end of session)
+Decision: the Nextflow part of each tutorial uses the builder's existing **samplesheet node** (columns reads / long_reads / assembly) pointed at the files of the by-hand part; no builder change needed. `pipelines/yak.json`, `inspector.json`, `craq.json` are written and were run for real (generated project, `-profile mamba`, 2 samples: reference and damaged, scratch `learn-runs/bact/nf_*`): yak QV 55.410 / 33.621 and Inspector (0 / 1 inversion 1,000,007-1,010,058) are identical to the by-hand numbers; CRAQ ran to completion (results not yet compared with the by-hand run).
+Pitfall found: CRAQ names its linked inputs after the symlink target, so a samplesheet file that is a symlink with another name breaks it (use real files or hard links).
+yak change-one-setting: first 25,000 / 50,000 / 100,000 read pairs give QV 17.7 (ref) / 17.6 (damaged), 24.6 / 24.1, 37.9 / 32.3: with too little data the damage cannot be seen. k-mer size 21/31 changes little.
+Still to do: the three `tutorial.md` + `index.md` pages (yak first; data prep = NCBI efetch NC_000913.3, ENA DRR171213 head, damage script), `PAGES` in `scripts/tool-reference.ts`, run `tests/tutorial.ts`, then add the links to the builder's `catalogue/learn.json` (that is what puts the hats on the cards) and bump the pins.

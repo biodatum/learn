@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "craq",
+  "nodes": [
+    { "id": "samples", "type": "samples", "columns": ["reads", "long_reads", "assembly"] },
+    { "id": "craq", "type": "module", "module": "biodatum/craq" }
+  ],
+  "edges": [
+    { "from": "samples.assembly", "to": "craq.assembly" },
+    { "from": "samples.long_reads", "to": "craq.long_reads" },
+    { "from": "samples.reads", "to": "craq.short_reads" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "yak-qv",
+  "nodes": [
+    { "id": "samples", "type": "samples", "columns": ["reads", "assembly"] },
+    { "id": "kmers", "type": "module", "module": "nf-core/yak/count", "options": { "bloom_bits": 32 } },
+    { "id": "qv", "type": "module", "module": "biodatum/yak/qv", "options": { "min_length": 100000 } }
+  ],
+  "edges": [
+    { "from": "samples.reads", "to": "kmers.reads" },
+    { "from": "samples.assembly", "to": "qv.assembly" },
+    { "from": "kmers.yak", "to": "qv.yak" }
+  ]
+}
