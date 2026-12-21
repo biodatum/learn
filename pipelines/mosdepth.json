@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "name": "mosdepth",
+  "nodes": [
+    {
+      "id": "public",
+      "type": "public",
+      "dataset": "HG002",
+      "region": "chr20:10000000-10200000",
+      "fraction": 0.5
+    },
+    {
+      "id": "bwa_index",
+      "type": "module",
+      "module": "nf-core/bwa/index"
+    },
+    {
+      "id": "bwa_mem",
+      "type": "module",
+      "module": "nf-core/bwa/mem"
+    },
+    {
+      "id": "picard_markduplicates",
+      "type": "module",
+      "module": "nf-core/picard/markduplicates"
+    },
+    {
+      "id": "samtools_index",
+      "type": "module",
+      "module": "nf-core/samtools/index"
+    },
+    {
+      "id": "coverage",
+      "type": "module",
+      "module": "nf-core/mosdepth",
+      "options": {
+        "no_per_base": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "public.reference",
+      "to": "bwa_index.fasta"
+    },
+    {
+      "from": "public.reads",
+      "to": "bwa_mem.reads"
+    },
+    {
+      "from": "bwa_index.index",
+      "to": "bwa_mem.index"
+    },
+    {
+      "from": "public.reference",
+      "to": "bwa_mem.fasta"
+    },
+    {
+      "from": "bwa_mem.bam",
+      "to": "picard_markduplicates.bam"
+    },
+    {
+      "from": "picard_markduplicates.bam",
+      "to": "samtools_index.bam"
+    },
+    {
+      "from": "picard_markduplicates.bam",
+      "to": "coverage.bam"
+    },
+    {
+      "from": "samtools_index.index",
+      "to": "coverage.bai"
+    }
+  ]
+}

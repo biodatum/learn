@@ -17,6 +17,9 @@ export default defineConfig({
         { label: 'yak', items: [{ label: 'About the tool', link: '/tools/yak/' }, { label: 'Tutorial', link: '/tools/yak/tutorial/' }] },
         { label: 'Inspector', items: [{ label: 'About the tool', link: '/tools/inspector/' }, { label: 'Tutorial', link: '/tools/inspector/tutorial/' }] },
         { label: 'CRAQ', items: [{ label: 'About the tool', link: '/tools/craq/' }, { label: 'Tutorial', link: '/tools/craq/tutorial/' }] },
+        { label: 'MarkDuplicates', items: [{ label: 'About the tool', link: '/tools/markduplicates/' }, { label: 'Tutorial', link: '/tools/markduplicates/tutorial/' }] },
+        { label: 'mosdepth', items: [{ label: 'About the tool', link: '/tools/mosdepth/' }, { label: 'Tutorial', link: '/tools/mosdepth/tutorial/' }] },
+        { label: 'MultiQC', items: [{ label: 'About the tool', link: '/tools/multiqc/' }, { label: 'Tutorial', link: '/tools/multiqc/tutorial/' }] },
         {
           label: 'Biodatum',
           items: [

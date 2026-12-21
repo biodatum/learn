@@ -9,7 +9,7 @@ const builder = process.env.BUILDER_DIR ?? join(root, '.cache', 'builder')
 const { script } = await import(join(builder, 'src/generator/commands.ts'))
 const { loadCatalogue, loadSources } = await import(join(builder, 'src/load.ts'))
 
-const PAGES = ['fastp:nf-core/fastp', 'bwa-mem:nf-core/bwa/mem', 'haplotypecaller:nf-core/gatk4/haplotypecaller', 'yak:biodatum/yak/qv', 'inspector:biodatum/inspector', 'craq:biodatum/craq'].map((entry) => {
+const PAGES = ['fastp:nf-core/fastp', 'bwa-mem:nf-core/bwa/mem', 'haplotypecaller:nf-core/gatk4/haplotypecaller', 'yak:biodatum/yak/qv', 'inspector:biodatum/inspector', 'craq:biodatum/craq', 'markduplicates:nf-core/picard/markduplicates', 'mosdepth:nf-core/mosdepth', 'multiqc:nf-core/multiqc'].map((entry) => {
   const [name, module] = entry.split(':')
   return { module, pipeline: `pipelines/${name}.json`, page: `src/content/docs/tools/${name}/index.md` }
 })

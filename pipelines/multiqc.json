@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "name": "multiqc",
+  "nodes": [
+    {
+      "id": "public",
+      "type": "public",
+      "dataset": "HG002",
+      "region": "chr20:10000000-10200000",
+      "fraction": 0.5
+    },
+    {
+      "id": "bwa_index",
+      "type": "module",
+      "module": "nf-core/bwa/index"
+    },
+    {
+      "id": "bwa_mem",
+      "type": "module",
+      "module": "nf-core/bwa/mem"
+    },
+    {
+      "id": "picard_markduplicates",
+      "type": "module",
+      "module": "nf-core/picard/markduplicates"
+    },
+    {
+      "id": "samtools_index",
+      "type": "module",
+      "module": "nf-core/samtools/index"
+    },
+    {
+      "id": "coverage",
+      "type": "module",
+      "module": "nf-core/mosdepth",
+      "options": {
+        "no_per_base": true
+      }
+    },
+    {
+      "id": "flagstat",
+      "type": "module",
+      "module": "nf-core/samtools/flagstat"
+    },
+    {
+      "id": "report",
+      "type": "module",
+      "module": "nf-core/multiqc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "public.reference",
+      "to": "bwa_index.fasta"
+    },
+    {
+      "from": "public.reads",
+      "to": "bwa_mem.reads"
+    },
+    {
+      "from": "bwa_index.index",
+      "to": "bwa_mem.index"
+    },
+    {
+      "from": "public.reference",
+      "to": "bwa_mem.fasta"
+    },
+    {
+      "from": "bwa_mem.bam",
+      "to": "picard_markduplicates.bam"
+    },
+    {
+      "from": "picard_markduplicates.bam",
+      "to": "samtools_index.bam"
+    },
+    {
+      "from": "picard_markduplicates.bam",
+      "to": "coverage.bam"
+    },
+    {
+      "from": "samtools_index.index",
+      "to": "coverage.bai"
+    },
+    {
+      "from": "picard_markduplicates.bam",
+      "to": "flagstat.bam"
+    },
+    {
+      "from": "samtools_index.index",
+      "to": "flagstat.bai"
+    },
+    {
+      "from": "picard_markduplicates.metrics",
+      "to": "report.reports"
+    },
+    {
+      "from": "coverage.summary_txt",
+      "to": "report.reports"
+    },
+    {
+      "from": "coverage.global_txt",
+      "to": "report.reports"
+    },
+    {
+      "from": "flagstat.flagstat",
+      "to": "report.reports"
+    }
+  ]
+}
