@@ -13,6 +13,9 @@ These pages are new and change often. Check commands and settings before you rel
 - [fastp](/tools/fastp/): trim and filter short reads, with a [tutorial](/tools/fastp/tutorial/).
 - [BWA-MEM](/tools/bwa-mem/): align short reads, with a [tutorial](/tools/bwa-mem/tutorial/).
 - [HaplotypeCaller](/tools/haplotypecaller/): call variants, with a [tutorial](/tools/haplotypecaller/tutorial/).
+- [yak](/tools/yak/): measure the base accuracy of an assembly, with a [tutorial](/tools/yak/tutorial/).
+- [Inspector](/tools/inspector/): find assembly errors with long reads, with a [tutorial](/tools/inspector/tutorial/).
+- [CRAQ](/tools/craq/): find assembly errors from clipped reads, with a [tutorial](/tools/craq/tutorial/).
 
 ## Licence
 The text is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse it, and credit Biodatum Learn. Code, including the commands you copy, is [MIT](https://github.com/biodatum/learn/blob/main/LICENSE-MIT). The tools and test data keep their own licences.

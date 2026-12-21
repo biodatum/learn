@@ -9,7 +9,7 @@ const builder = process.env.BUILDER_DIR ?? join(root, '.cache', 'builder')
 const { script } = await import(join(builder, 'src/generator/commands.ts'))
 const { loadCatalogue, loadSources } = await import(join(builder, 'src/load.ts'))
 
-const PAGES = ['fastp:nf-core/fastp', 'bwa-mem:nf-core/bwa/mem', 'haplotypecaller:nf-core/gatk4/haplotypecaller'].map((entry) => {
+const PAGES = ['fastp:nf-core/fastp', 'bwa-mem:nf-core/bwa/mem', 'haplotypecaller:nf-core/gatk4/haplotypecaller', 'yak:biodatum/yak/qv', 'inspector:biodatum/inspector', 'craq:biodatum/craq'].map((entry) => {
   const [name, module] = entry.split(':')
   return { module, pipeline: `pipelines/${name}.json`, page: `src/content/docs/tools/${name}/index.md` }
 })
@@ -18,7 +18,10 @@ for (const { module, pipeline, page } of PAGES) {
   const spec = loadCatalogue()[module]
   const [org] = module.split('/')
   const meta = readFileSync(join(builder, '.cache', org, 'modules', module, 'meta.yml'), 'utf8')
-  const field = (name: string) => meta.match(new RegExp(`^ +${name}: (.+)$`, 'm'))?.[1].replace(/^\[?"|"\]?$/g, '') ?? 'not stated'
+  const field = (name: string) =>
+    meta.match(new RegExp(`^ +${name}: (.+)$`, 'm'))?.[1].replace(/^\[?"|"\]?$/g, '') ??
+    meta.match(new RegExp(`^ +${name}:\\n +- "?([^"\\n]+)"?$`, 'm'))?.[1] ?? 'not stated'
+  const doi = field('doi')
   const source = loadSources()[org]
   const command: string[] = script(JSON.parse(readFileSync(join(root, pipeline), 'utf8')), loadCatalogue()).split('\n')
   const start = command.findIndex((line) => line.startsWith('# ') && line.includes(module))
@@ -31,7 +34,7 @@ for (const { module, pipeline, page } of PAGES) {
 | Version | ${spec.version} |
 | Tool licence | ${field('licence')} |
 | Documentation | ${field('documentation')} |
-| Publication | https://doi.org/${field('doi')} |
+| Publication | ${doi === 'not stated' ? 'no journal article; see the documentation' : `https://doi.org/${doi}`} |
 | Module | [${module}](${source.url.replace(/\.git$/, '')}/tree/${source.commit}/modules/${module}) |
 
 ### Settings in the builder
