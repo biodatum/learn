@@ -29,7 +29,7 @@ Node >= 22.18. Astro 6 / Starlight 0.38 are pinned (newer Astro needs a newer No
 - Not checked automatically: install commands, the comparison between the two parts and the clicks in the builder.
 - 2026-12-03 (fastp): tutorial commands and outputs matched; reads trimmed by hand and by the pipeline were identical.
 
-- 2026-12-21 (yak, inspector, craq): the by-hand blocks of the three tutorials ran against the real public data (E. coli K-12 MG1655; NCBI efetch, ENA) and all outputs matched (5, 5 and 4 comparisons). The pipelines (`pipelines/{yak,inspector,craq}.json`) were run as generated projects (`-profile mamba`, samplesheet with the reference and the damaged copy): yak and Inspector gave the same numbers as by hand; the CRAQ run finished and its AQI and structural errors were not compared line by line. The data are downloaded from NCBI and ENA at run time; plan and results in `docs/assembly-qc-tutorials-plan.md`.
+- 2026-12-21 (yak, inspector, craq): the by-hand blocks of the three tutorials ran against the real public data (E. coli K-12 MG1655; NCBI efetch, ENA) and all outputs matched (5, 5 and 4 comparisons). The pipelines (`pipelines/{yak,inspector,craq}.json`) were run as generated projects (`-profile mamba`, samplesheet with the reference and the damaged copy): yak and Inspector gave the same numbers as by hand; CRAQ gave the same AQI (93.7 / 100 and 91.7 / 65.0) and the same two structural errors. The data are downloaded from NCBI and ENA at run time; plan and results in `docs/assembly-qc-tutorials-plan.md`.
 
 ## Licence
 Text: CC BY 4.0. Code: MIT. See `LICENSE`.
