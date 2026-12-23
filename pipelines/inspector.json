@@ -2,11 +2,28 @@
   "version": 1,
   "name": "inspector",
   "nodes": [
-    { "id": "samples", "type": "samples", "columns": ["long_reads", "assembly"] },
-    { "id": "inspect", "type": "module", "module": "biodatum/inspector" }
+    {
+      "id": "samples",
+      "type": "samples",
+      "columns": [
+        "long_reads",
+        "assembly"
+      ]
+    },
+    {
+      "id": "inspector",
+      "type": "module",
+      "module": "biodatum/inspector"
+    }
   ],
   "edges": [
-    { "from": "samples.assembly", "to": "inspect.assembly" },
-    { "from": "samples.long_reads", "to": "inspect.reads" }
+    {
+      "from": "samples.assembly",
+      "to": "inspector.assembly"
+    },
+    {
+      "from": "samples.long_reads",
+      "to": "inspector.reads"
+    }
   ]
 }

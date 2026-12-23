@@ -23,7 +23,7 @@ Looks at aligned reads and reports where the sample differs from the reference: 
 | Tool licence | Apache-2.0 |
 | Documentation | https://gatk.broadinstitute.org/hc/en-us/categories/360002369672s |
 | Publication | https://doi.org/10.1101/gr.107524.110 |
-| Module | [nf-core/gatk4/haplotypecaller](https://github.com/nf-core/modules/tree/117f127f95a7626b2f2e400e9e5d50c0858fc52d/modules/nf-core/gatk4/haplotypecaller) |
+| Pipeline step | [gatk4_haplotypecaller](https://github.com/biodatum/biodatum-pipeline-builder/tree/3b34a9b3b3458c0c94ae3d3ddec2417f61d6412f/spec/tools/gatk4_haplotypecaller) |
 
 ### Settings in the builder
 | Setting | Flag | Default | Meaning |
@@ -36,14 +36,42 @@ Looks at aligned reads and reports where the sample differs from the reference: 
 | PCR indel model | `--pcr-indel-model` | CONSERVATIVE | Use NONE for PCR-free libraries. |
 | Ignore soft-clipped bases | `--dont-use-soft-clipped-bases` | off | Often used for RNA-seq. |
 
-### Command the pipeline runs (default settings)
+### Script the pipeline runs (default settings)
+The same script for Nextflow and Snakemake; the variables above it are set by the pipeline.
 ```bash
-gatk --java-options "-Xmx9830M" HaplotypeCaller \
-    --input "${SAMPLE}.md.bam" \
-    --output ${SAMPLE}.vcf.gz \
-    --reference "chr20.fa" \
-    --native-pair-hmm-threads 2 \
-    --tmp-dir .
+# gatk4_haplotypecaller: gatk4-lite 4.7.0.0
+PREFIX="${SAMPLE}"
+THREADS=6
+MEMORY_MB=12000
+ARGS=''
+IN_BAM="$OUT/picard_markduplicates/${SAMPLE}.md.bam"
+IN_BAI="$OUT/samtools_index/${SAMPLE}.bai"
+IN_INTERVALS=''
+IN_DRAGSTR_MODEL=''
+IN_FASTA="$OUT/public/reference.fa"
+IN_FAI="$OUT/samtools_faidx/samtools_faidx.fai"
+IN_DICT="$OUT/gatk4_createsequencediction/gatk4_createsequencediction.dict"
+IN_DBSNP=''
+IN_DBSNP_TBI=''
+
+# GATK finds the indexes and the dictionary by their names next to the file
+ln -s "$(realpath "$IN_BAM")" in.bam
+ln -s "$(realpath "$IN_BAI")" in.bam.bai
+case $IN_FASTA in *.gz) echo "the reference must be uncompressed" >&2; exit 1 ;; esac
+ln -s "$(realpath "$IN_FASTA")" ref.fa
+ln -s "$(realpath "$IN_FAI")" ref.fa.fai
+ln -s "$(realpath "$IN_DICT")" ref.dict
+extra=()
+if [[ -n $IN_DBSNP ]]; then
+    ln -s "$(realpath "$IN_DBSNP")" dbsnp.vcf.gz
+    ln -s "$(realpath "$IN_DBSNP_TBI")" dbsnp.vcf.gz.tbi
+    extra+=(--dbsnp dbsnp.vcf.gz)
+fi
+[[ -z $IN_INTERVALS ]] || extra+=(--intervals "$IN_INTERVALS")
+[[ -z $IN_DRAGSTR_MODEL ]] || extra+=(--dragstr-params-path "$IN_DRAGSTR_MODEL")
+java=(--java-options "-Xmx$(( MEMORY_MB * 8 / 10 ))M -XX:-UsePerfData")
+gatk "${java[@]}" HaplotypeCaller --input in.bam --output "${PREFIX}.vcf.gz" --reference ref.fa \
+    --native-pair-hmm-threads "$THREADS" "${extra[@]}" --tmp-dir . $ARGS
 ```
 <!-- generated: end -->
 

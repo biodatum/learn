@@ -95,7 +95,7 @@ Now 95,960 reads pass. Q30 after filtering is higher, and you paid for it with r
 By hand you typed one command for one sample. Nextflow runs it for every sample in a samplesheet, installs the right version and keeps a record.
 
 ### 1. Build the pipeline
-In the [builder](https://builder.biodatum.io): add **Samplesheet**, add **fastp**, and connect `reads` to `reads`. Press **Download Nextflow project** and unzip it.
+In the [builder](https://builder.biodatum.io): add **Samplesheet**, add **fastp**, and connect `reads` to `reads`. Leave **Nextflow** selected, press **Download → Download Project** and unzip it.
 
 ### 2. Run it
 ```bash
@@ -111,10 +111,10 @@ ls results/fastp
 zcat results/fastp/bfra_R1.fastp.fastq.gz | md5sum
 zcat ../bfra_R1.fastp.fastq.gz | md5sum      # your file from part 1; adjust the path
 ```
-The two checksums should be identical: the pipeline ran the same tool with the same settings. You can see the exact command in the `.command.sh` file of a task folder under `work/`.
+The two checksums should be identical: the pipeline ran the same tool with the same settings. You can read the exact command in `modules/fastp/resources/usr/bin/fastp.sh` of your project.
 
 ### 4. Change the setting in the builder
-Click the **fastp** step, untick **Use default settings** and tick **Cut at first bad window**. Download again, unzip into a new folder and run it. `results/fastp/bfra.fastp.log` should show the 95,960 passing reads of part 1.
+Click the **fastp** step, untick **Use default settings** and tick **Cut at first bad window**. Download the project again, unzip it into a new folder and run it. `results/fastp/bfra.fastp.log` should show the 95,960 passing reads of part 1.
 
 ## If it fails
 - **The run seems to hang while creating the environment:** `export MAMBA_ALWAYS_YES=true` first.

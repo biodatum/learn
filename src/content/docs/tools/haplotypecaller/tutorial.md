@@ -155,7 +155,7 @@ In the [builder](https://builder.biodatum.io), add **Public reads (region)**, **
 | samtools_faidx `fai` | gatk4_haplotypecaller `fai` |
 | gatk4_createsequencediction `dict` | gatk4_haplotypecaller `dict` |
 
-Press **Download Nextflow project** and unzip it next to your `variants` folder.
+Leave **Nextflow** selected, press **Download → Download Project** and unzip it next to your `variants` folder.
 
 ### 2. Run it
 ```bash
@@ -172,7 +172,7 @@ bcftools view -H ../variants/HG002.vcf.gz | md5sum
 The two checksums should be identical. The known variants and reliable intervals of the region are in `results/public/`.
 
 ### 4. Change the input in the builder
-Click the **public** step and set **Fraction of read pairs to keep** to 0.05. Download, unzip into a new folder and run. You get the call set of step 7 without typing any of its commands.
+Click the **public** step and set **Fraction of read pairs to keep** to 0.05. Download the project again, unzip it into a new folder and run. You get the call set of step 7 without typing any of its commands.
 
 ## If it fails
 - **The run seems to hang while creating the environment:** `export MAMBA_ALWAYS_YES=true` first.

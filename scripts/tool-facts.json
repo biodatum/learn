@@ -1,0 +1,47 @@
+{
+  "bwa-mem": {
+    "licence": "MIT",
+    "documentation": "https://bio-bwa.sourceforge.net/bwa.shtml",
+    "publication": "https://doi.org/10.1093/bioinformatics/btp324"
+  },
+  "craq": {
+    "licence": "MIT",
+    "documentation": "https://github.com/JiaoLaboratory/CRAQ#readme",
+    "publication": "no journal article; see the documentation"
+  },
+  "fastp": {
+    "licence": "MIT",
+    "documentation": "https://github.com/OpenGene/fastp",
+    "publication": "https://doi.org/10.1093/bioinformatics/bty560"
+  },
+  "haplotypecaller": {
+    "licence": "Apache-2.0",
+    "documentation": "https://gatk.broadinstitute.org/hc/en-us/categories/360002369672s",
+    "publication": "https://doi.org/10.1101/gr.107524.110"
+  },
+  "inspector": {
+    "licence": "MIT",
+    "documentation": "https://github.com/ChongLab/Inspector#readme",
+    "publication": "https://doi.org/10.1186/s13059-021-02527-4"
+  },
+  "markduplicates": {
+    "licence": "MIT",
+    "documentation": "https://broadinstitute.github.io/picard/",
+    "publication": "no journal article; see the documentation"
+  },
+  "mosdepth": {
+    "licence": "MIT",
+    "documentation": "https://github.com/brentp/mosdepth",
+    "publication": "https://doi.org/10.1093/bioinformatics/btx699"
+  },
+  "multiqc": {
+    "licence": "GPL-3.0-or-later",
+    "documentation": "https://docs.seqera.io/multiqc/",
+    "publication": "https://doi.org/10.1093/bioinformatics/btw354"
+  },
+  "yak": {
+    "licence": "MIT",
+    "documentation": "https://github.com/lh3/yak/blob/master/README.md",
+    "publication": "no journal article; see the documentation"
+  }
+}

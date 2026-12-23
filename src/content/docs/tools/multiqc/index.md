@@ -23,22 +23,30 @@ Reads the summary files of many tools (fastp, FastQC, samtools, Picard, mosdepth
 | Tool licence | GPL-3.0-or-later |
 | Documentation | https://docs.seqera.io/multiqc/ |
 | Publication | https://doi.org/10.1093/bioinformatics/btw354 |
-| Module | [nf-core/multiqc](https://github.com/nf-core/modules/tree/117f127f95a7626b2f2e400e9e5d50c0858fc52d/modules/nf-core/multiqc) |
+| Pipeline step | [multiqc](https://github.com/biodatum/biodatum-pipeline-builder/tree/3b34a9b3b3458c0c94ae3d3ddec2417f61d6412f/spec/tools/multiqc) |
 
 ### Settings in the builder
 | Setting | Flag | Default | Meaning |
 |---|---|---|---|
 | Static plots only | `--flat` | off | Plots as images. |
 
-### Command the pipeline runs (default settings)
+### Script the pipeline runs (default settings)
+The same script for Nextflow and Snakemake; the variables above it are set by the pipeline.
 ```bash
+# multiqc: multiqc 1.35
+SAMPLE=''
+PREFIX="multiqc"
+THREADS=1
+MEMORY_MB=6000
+ARGS=''
+IN_REPORTS=in/reports
+# in/reports holds: picard_markduplicates.metrics, mosdepth.summary_txt, mosdepth.global_txt, samtools_flagstat.flagstat
+
+# Suffixes removed from sample names, so that the reports of one sample share a row.
 multiqc --force \
     --cl-config 'fn_clean_exts: [".gz", ".fastq", ".fq", "_fastqc", ".fastp.json", ".md.metrics", ".metrics.txt", ".mosdepth", ".bam", ".flagstat", "_NanoStats"]' \
     --cl-config 'fn_clean_trim: []' \
-    "${SAMPLE}.md.metrics.txt" \
-    "${SAMPLE}.mosdepth.summary.txt" \
-    "${SAMPLE}.mosdepth.global.dist.txt" \
-    "${SAMPLE}.flagstat"
+    $ARGS "$IN_REPORTS"
 ```
 <!-- generated: end -->
 

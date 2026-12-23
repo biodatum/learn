@@ -96,11 +96,11 @@ In the [builder](https://builder.biodatum.io), add a **Samplesheet** and tick th
 
 | From | To |
 |---|---|
-| samples `reads` | kmers `reads` |
-| samples `assembly` | qv `assembly` |
-| kmers `yak` | qv `yak` |
+| samples `reads` | yak_count `reads` |
+| samples `assembly` | yak_qv `assembly` |
+| yak_count `yak` | yak_qv `yak` |
 
-Click **yak count**, untick **Use default settings** and set **Bloom filter bits** to 32. Click **yak QV** and set **Min. sequence length** to 100000. Press **Download Nextflow project** and unzip it.
+Click **yak count**, untick **Use default settings** and set **Bloom filter bits** to 32. Click **yak QV** and set **Min. sequence length** to 100000. Leave **Nextflow** selected, press **Download → Download Project** and unzip it.
 
 ### 2. Write the samplesheet
 One line per genome, with the full paths of the files from part 1 (adjust `$PWD`):
@@ -110,3 +110,25 @@ cat > samplesheet.csv <<EOF
 sample,fastq_1,fastq_2,assembly
 reference,$PWD/../assembly-qc/ill_R1.fastq.gz,$PWD/../assembly-qc/ill_R2.fastq.gz,$PWD/../assembly-qc/ecoli.fa
 damaged,$PWD/../assembly-qc/ill_R1.fastq.gz,$PWD/../assembly-qc/ill_R2.fastq.gz,$PWD/../assembly-qc/damaged.fa
+EOF
+```
+
+### 3. Run it
+```bash
+export MAMBA_ALWAYS_YES=true
+nextflow run main.nf -profile mamba --input samplesheet.csv
+```
+
+### 4. Compare with part 1
+```bash
+grep -H '^QV' results/yak_qv/*.qv.txt
+```
+This should show the numbers of step 5: 55.410 (56.373 corrected) for `reference` and 33.621 (33.628) for `damaged`.
+
+## If it fails
+- **The run seems to hang while creating the environment:** `export MAMBA_ALWAYS_YES=true` first.
+- **The run stops for lack of memory:** `yak count` with the default of 37 filter bits needs about 16 GB; check that you set it to 32.
+- **Your numbers differ:** check the version (`yak version`); this tutorial was written with 0.1.
+
+## What next
+Compare with [Inspector](/tools/inspector/tutorial/) (long reads) and [CRAQ](/tools/craq/tutorial/) (where the reads clip) on the same genomes: they show where the errors are.

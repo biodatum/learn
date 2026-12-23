@@ -24,7 +24,7 @@ Estimates how many base errors a genome assembly has, by checking its k-mers aga
 | Tool licence | MIT |
 | Documentation | https://github.com/lh3/yak/blob/master/README.md |
 | Publication | no journal article; see the documentation |
-| Module | [biodatum/yak/qv](https://github.com/biodatum/nf-modules/tree/9dd18dea4556058aede46fd1782f6568950a4581/modules/biodatum/yak/qv) |
+| Pipeline step | [yak_qv](https://github.com/biodatum/biodatum-pipeline-builder/tree/3b34a9b3b3458c0c94ae3d3ddec2417f61d6412f/spec/tools/yak_qv) |
 
 ### Settings in the builder
 | Setting | Flag | Default | Meaning |
@@ -32,14 +32,19 @@ Estimates how many base errors a genome assembly has, by checking its k-mers aga
 | Min. sequence length | `-l` | 0 | Shorter sequences are skipped. 0 = all. |
 | QV per sequence | `-p` | off | Also report each sequence. |
 
-### Command the pipeline runs (default settings)
+### Script the pipeline runs (default settings)
+The same script for Nextflow and Snakemake; the variables above it are set by the pipeline.
 ```bash
-yak qv \
-    -l 100000 \
-    -t 2 \
-    "${SAMPLE}.yak" \
-    "$ASSEMBLY" \
-    > ${SAMPLE}.qv.txt
+# yak_qv: yak 0.1
+PREFIX="${SAMPLE}"
+THREADS=2
+MEMORY_MB=12000
+ARGS='-l 100000'
+IN_ASSEMBLY="$ASSEMBLY"
+IN_YAK="$OUT/yak_count/${SAMPLE}.yak"
+
+yak qv $ARGS -t "$THREADS" "$IN_YAK" "$IN_ASSEMBLY" > "${PREFIX}.qv.txt" 2> "${PREFIX}.qv.log" || { cat "${PREFIX}.qv.log" >&2; exit 1; }
+grep -q '^QV' "${PREFIX}.qv.txt"
 ```
 <!-- generated: end -->
 

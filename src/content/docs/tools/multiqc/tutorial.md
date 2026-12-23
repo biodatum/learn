@@ -86,7 +86,7 @@ multiqc_small: 0 duplicate columns
 ## Part 2: the same steps with Nextflow
 
 ### 1. Build the pipeline
-In the [builder](https://builder.biodatum.io), build the pipeline of the [mosdepth tutorial](/tools/mosdepth/tutorial/) and add **samtools flagstat** and **MultiQC**. Connect samtools_index `index` to flagstat `bai` and picard_markduplicates `bam` to flagstat `bam`. Connect these four to the MultiQC `reports` input: picard_markduplicates `metrics`, mosdepth `summary_txt`, mosdepth `global_txt` and flagstat `flagstat`. Press **Download Nextflow project** and unzip it.
+In the [builder](https://builder.biodatum.io), build the pipeline of the [mosdepth tutorial](/tools/mosdepth/tutorial/) and add **samtools flagstat** and **MultiQC**. Connect samtools_index `index` to flagstat `bai` and picard_markduplicates `bam` to flagstat `bam`. Connect these four to the MultiQC `reports` input: picard_markduplicates `metrics`, mosdepth `summary_txt`, mosdepth `global_txt` and flagstat `flagstat`. Leave **Nextflow** selected, press **Download → Download Project** and unzip it.
 
 ### 2. Run it
 ```bash
@@ -97,12 +97,12 @@ nextflow run main.nf -profile test,mamba
 
 ### 3. Compare with part 1
 ```bash
-awk -F'\t' 'NR == 1 { for (i = 2; i <= NF; i++) h[i] = $i } NR == 2 { for (i = 2; i <= NF; i++) if (h[i] ~ /mean_coverage|PERCENT_DUP|mapped_passed$/) print h[i], $i }' results/report/multiqc_data/multiqc_general_stats.txt
+awk -F'\t' 'NR == 1 { for (i = 2; i <= NF; i++) h[i] = $i } NR == 2 { for (i = 2; i <= NF; i++) if (h[i] ~ /mean_coverage|PERCENT_DUP|mapped_passed$/) print h[i], $i }' results/multiqc/multiqc_data/multiqc_general_stats.txt
 ```
-The three lines should be the same as in step 4. Open `results/report/multiqc_report.html` too.
+The three lines should be the same as in step 4. Open `results/multiqc/multiqc_report.html` too.
 
 ### 4. Change the setting in the builder
-Remove the connection from picard_markduplicates `metrics` to MultiQC, download, unzip into a new folder and run: the duplicate column is gone, as in step 5.
+Remove the connection from picard_markduplicates `metrics` to MultiQC, download the project again, unzip it into a new folder and run: the duplicate column is gone, as in step 5.
 
 ## If it fails
 - **The run seems to hang while creating the environment:** `export MAMBA_ALWAYS_YES=true` first.

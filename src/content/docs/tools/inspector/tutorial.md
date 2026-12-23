@@ -81,7 +81,7 @@ depth 6.3, 0 structural errors
 ## Part 2: the same steps with Nextflow
 
 ### 1. Build the pipeline
-In the [builder](https://builder.biodatum.io), add a **Samplesheet** and tick the columns `long_reads` and `assembly`. Add **Inspector** and connect samples `assembly` to inspect `assembly`, and samples `long_reads` to inspect `reads`. Press **Download Nextflow project** and unzip it.
+In the [builder](https://builder.biodatum.io), add a **Samplesheet** and tick the columns `long_reads` and `assembly`. Add **Inspector** and connect samples `assembly` to inspector `assembly`, and samples `long_reads` to inspector `reads`. Leave **Nextflow** selected, press **Download → Download Project** and unzip it.
 
 ### 2. Write the samplesheet
 ```bash
@@ -90,3 +90,25 @@ cat > samplesheet.csv <<EOF
 sample,long_reads,assembly
 reference,$PWD/../assembly-qc/ont.fastq.gz,$PWD/../assembly-qc/ecoli.fa
 damaged,$PWD/../assembly-qc/ont.fastq.gz,$PWD/../assembly-qc/damaged.fa
+EOF
+```
+
+### 3. Run it
+```bash
+export MAMBA_ALWAYS_YES=true
+nextflow run main.nf -profile mamba --input samplesheet.csv
+```
+
+### 4. Compare with part 1
+```bash
+grep -H -E '^(Structural error|QV)' results/inspector/*.inspector.summary_statistics
+cut -f1-5 results/inspector/damaged.inspector.structural_error.bed
+```
+The reference should show no structural error and QV 32.1, the damaged copy one and QV 30.3: the inversion at 1,000,007-1,010,058.
+
+## If it fails
+- **The run seems to hang while creating the environment:** `export MAMBA_ALWAYS_YES=true` first.
+- **Your numbers differ:** check the version (`inspector.py --version`); this tutorial was written with 1.3.1.
+
+## What next
+[CRAQ](/tools/craq/tutorial/) also finds the deletion that Inspector missed, and [yak](/tools/yak/tutorial/) scores the same genomes from short-read k-mers.

@@ -22,7 +22,7 @@ Finds where each short read comes from in a reference genome. The result is a BA
 | Tool licence | MIT |
 | Documentation | https://bio-bwa.sourceforge.net/bwa.shtml |
 | Publication | https://doi.org/10.1093/bioinformatics/btp324 |
-| Module | [nf-core/bwa/mem](https://github.com/nf-core/modules/tree/117f127f95a7626b2f2e400e9e5d50c0858fc52d/modules/nf-core/bwa/mem) |
+| Pipeline step | [bwa_mem](https://github.com/biodatum/biodatum-pipeline-builder/tree/3b34a9b3b3458c0c94ae3d3ddec2417f61d6412f/spec/tools/bwa_mem) |
 
 ### Settings in the builder
 | Setting | Flag | Default | Meaning |
@@ -32,14 +32,24 @@ Finds where each short read comes from in a reference genome. The result is a BA
 | Mark split hits secondary | `-M` | off | Mark shorter split hits as secondary (for some older tools). |
 | Soft-clip supplementary | `-Y` | off | Use soft clipping for supplementary alignments. |
 
-### Command the pipeline runs (default settings)
+### Script the pipeline runs (default settings)
+The same script for Nextflow and Snakemake; the variables above it are set by the pipeline.
 ```bash
-bwa mem \
-    -R '@RG\tID:'"$SAMPLE"'\tSM:'"$SAMPLE"'\tPL:ILLUMINA' \
-    -t 8 \
-    bwa/chr20 \
-    "${SAMPLE}_R1.fastq.gz" "${SAMPLE}_R2.fastq.gz" \
-    | samtools sort --threads 8 -o ${SAMPLE}.bam -
+# bwa_mem: bwa 0.7.19, htslib 1.22.1, samtools 1.22.1
+PREFIX="${SAMPLE}"
+THREADS=8
+MEMORY_MB=30000
+ARGS=''
+IN_READS1="$OUT/public/${SAMPLE}_R1.fastq.gz"
+IN_READS2="$OUT/public/${SAMPLE}_R2.fastq.gz"
+IN_INDEX="$OUT/bwa_index/bwa_index.bwa"
+
+index=$(find -L "$IN_INDEX" -name '*.amb' | sed 's/\.amb$//')
+[[ -n $index ]] || { echo "no BWA index in $IN_INDEX" >&2; exit 1; }
+
+bwa mem -R "@RG\tID:${SAMPLE}\tSM:${SAMPLE}\tPL:ILLUMINA" $ARGS -t "$THREADS" \
+    "$index" "$IN_READS1" ${IN_READS2:+"$IN_READS2"} \
+    | samtools sort --threads "$THREADS" -o "${PREFIX}.bam" -
 ```
 <!-- generated: end -->
 

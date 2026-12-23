@@ -30,7 +30,7 @@
       "module": "nf-core/samtools/index"
     },
     {
-      "id": "coverage",
+      "id": "mosdepth",
       "type": "module",
       "module": "nf-core/mosdepth",
       "options": {
@@ -38,12 +38,12 @@
       }
     },
     {
-      "id": "flagstat",
+      "id": "samtools_flagstat",
       "type": "module",
       "module": "nf-core/samtools/flagstat"
     },
     {
-      "id": "report",
+      "id": "multiqc",
       "type": "module",
       "module": "nf-core/multiqc"
     }
@@ -75,35 +75,35 @@
     },
     {
       "from": "picard_markduplicates.bam",
-      "to": "coverage.bam"
+      "to": "mosdepth.bam"
     },
     {
       "from": "samtools_index.index",
-      "to": "coverage.bai"
+      "to": "mosdepth.bai"
     },
     {
       "from": "picard_markduplicates.bam",
-      "to": "flagstat.bam"
+      "to": "samtools_flagstat.bam"
     },
     {
       "from": "samtools_index.index",
-      "to": "flagstat.bai"
+      "to": "samtools_flagstat.bai"
     },
     {
       "from": "picard_markduplicates.metrics",
-      "to": "report.reports"
+      "to": "multiqc.reports"
     },
     {
-      "from": "coverage.summary_txt",
-      "to": "report.reports"
+      "from": "mosdepth.summary_txt",
+      "to": "multiqc.reports"
     },
     {
-      "from": "coverage.global_txt",
-      "to": "report.reports"
+      "from": "mosdepth.global_txt",
+      "to": "multiqc.reports"
     },
     {
-      "from": "flagstat.flagstat",
-      "to": "report.reports"
+      "from": "samtools_flagstat.flagstat",
+      "to": "multiqc.reports"
     }
   ]
 }

@@ -82,7 +82,7 @@ echo "$(wc -l < craq_strict/runAQI_out/strER_out/out_final.CSE.bed) structural, 
 ## Part 2: the same steps with Nextflow
 
 ### 1. Build the pipeline
-In the [builder](https://builder.biodatum.io), add a **Samplesheet** and tick `reads`, `long_reads` and `assembly`. Add **CRAQ** and connect samples `assembly` to `assembly`, `long_reads` to `long_reads` and `reads` to `short_reads`. Press **Download Nextflow project** and unzip it.
+In the [builder](https://builder.biodatum.io), add a **Samplesheet** and tick `reads`, `long_reads` and `assembly`. Add **CRAQ** and connect samples `assembly` to `assembly`, `long_reads` to `long_reads` and `reads` to `short_reads`. Leave **Nextflow** selected, press **Download → Download Project** and unzip it.
 
 ### 2. Write the samplesheet
 Use real files (not symbolic links with another name, see below):
@@ -103,13 +103,13 @@ nextflow run main.nf -profile mamba --input samplesheet.csv --outdir results
 
 ### 4. Compare with part 1
 ```bash
-for g in reference damaged; do sed -n 3p results/craq/$g/runAQI_out/out_final.Report; done
-cut -f1-3 results/craq/damaged/runAQI_out/strER_out/out_final.CSE.bed
+for g in reference damaged; do sed -n 3p results/craq/$g.craq.out_final.Report; done
+cut -f1-3 results/craq/damaged.craq.out_final.CSE.bed
 ```
 The scores and the two structural errors should be the same as in steps 3 and 4.
 
 ### 5. Change the setting in the builder
-Click **CRAQ**, untick **Use default settings** and set both **Min. clipped short reads** and **Min. clipped long reads** to 10. Download, unzip into a new folder and run: no structural error, as in step 5.
+Click **CRAQ**, untick **Use default settings** and set both **Min. clipped short reads** and **Min. clipped long reads** to 10. Download the project again, unzip it into a new folder and run: no structural error, as in step 5.
 
 ## If it fails
 - **`genome.fa is not found`:** a file in the samplesheet is a symbolic link whose name differs from its target. CRAQ links its inputs by the target's name. Point the samplesheet at the real files.

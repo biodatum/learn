@@ -30,7 +30,7 @@
       "module": "nf-core/samtools/index"
     },
     {
-      "id": "coverage",
+      "id": "mosdepth",
       "type": "module",
       "module": "nf-core/mosdepth",
       "options": {
@@ -65,11 +65,11 @@
     },
     {
       "from": "picard_markduplicates.bam",
-      "to": "coverage.bam"
+      "to": "mosdepth.bam"
     },
     {
       "from": "samtools_index.index",
-      "to": "coverage.bai"
+      "to": "mosdepth.bai"
     }
   ]
 }

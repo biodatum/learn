@@ -23,7 +23,7 @@ Counts how many reads cover each position (or each window or region) of a BAM or
 | Tool licence | MIT |
 | Documentation | https://github.com/brentp/mosdepth |
 | Publication | https://doi.org/10.1093/bioinformatics/btx699 |
-| Module | [nf-core/mosdepth](https://github.com/nf-core/modules/tree/117f127f95a7626b2f2e400e9e5d50c0858fc52d/modules/nf-core/mosdepth) |
+| Pipeline step | [mosdepth](https://github.com/biodatum/biodatum-pipeline-builder/tree/3b34a9b3b3458c0c94ae3d3ddec2417f61d6412f/spec/tools/mosdepth) |
 
 ### Settings in the builder
 | Setting | Flag | Default | Meaning |
@@ -34,13 +34,21 @@ Counts how many reads cover each position (or each window or region) of a BAM or
 | Exclude SAM flags | `--flag` | 1796 | 1796 = unmapped, secondary, failed QC, duplicate. |
 | Fast mode | `--fast-mode` | off | Do not look at CIGAR operations or correct mate overlaps. |
 
-### Command the pipeline runs (default settings)
+### Script the pipeline runs (default settings)
+The same script for Nextflow and Snakemake; the variables above it are set by the pipeline.
 ```bash
-mosdepth \
-    --threads 6 \
-    --no-per-base \
-    ${SAMPLE} \
-    "${SAMPLE}.md.bam"
+# mosdepth: mosdepth 0.3.14, htslib 1.23.1
+PREFIX="${SAMPLE}"
+THREADS=6
+MEMORY_MB=12000
+ARGS='--no-per-base'
+IN_BAM="$OUT/picard_markduplicates/${SAMPLE}.md.bam"
+IN_BAI="$OUT/samtools_index/${SAMPLE}.bai"
+IN_BED=''
+
+ln -s "$(realpath "$IN_BAM")" in.bam
+ln -s "$(realpath "$IN_BAI")" in.bam.bai
+mosdepth --threads "$THREADS" ${IN_BED:+--by "$IN_BED"} $ARGS "$PREFIX" in.bam
 ```
 <!-- generated: end -->
 

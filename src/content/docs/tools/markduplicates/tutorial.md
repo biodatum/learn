@@ -94,7 +94,7 @@ In the [builder](https://builder.biodatum.io), add these from the list on the le
 | bwa_mem `bam` | picard_markduplicates `bam` |
 | picard_markduplicates `bam` | samtools_index `bam` |
 
-Press **Download Nextflow project** and unzip it.
+Leave **Nextflow** selected, press **Download → Download Project** and unzip it.
 
 ### 2. Run it
 ```bash
@@ -110,7 +110,7 @@ awk -F'\t' '/^LIBRARY/ { getline; print $3, $7, $8, $9 }' results/picard_markdup
 This should print `20660 98 2 0.004877`, the numbers of step 4.
 
 ### 4. Change the setting in the builder
-Click **MarkDuplicates**, untick **Use default settings** and tick **Remove duplicates**. Download, unzip into a new folder and run: `samtools flagstat results/picard_markduplicates/HG002.md.bam` should show the numbers of step 5.
+Click **MarkDuplicates**, untick **Use default settings** and tick **Remove duplicates**. Download the project again, unzip it into a new folder and run: `samtools flagstat results/picard_markduplicates/HG002.md.bam` should show the numbers of step 5.
 
 ## If it fails
 - **The run seems to hang while creating the environment:** `export MAMBA_ALWAYS_YES=true` first.

@@ -23,7 +23,7 @@ Finds reads that come from the same original DNA fragment (PCR or optical copies
 | Tool licence | MIT |
 | Documentation | https://broadinstitute.github.io/picard/ |
 | Publication | no journal article; see the documentation |
-| Module | [nf-core/picard/markduplicates](https://github.com/nf-core/modules/tree/117f127f95a7626b2f2e400e9e5d50c0858fc52d/modules/nf-core/picard/markduplicates) |
+| Pipeline step | [picard_markduplicates](https://github.com/biodatum/biodatum-pipeline-builder/tree/3b34a9b3b3458c0c94ae3d3ddec2417f61d6412f/spec/tools/picard_markduplicates) |
 
 ### Settings in the builder
 | Setting | Flag | Default | Meaning |
@@ -32,12 +32,18 @@ Finds reads that come from the same original DNA fragment (PCR or optical copies
 | Remove duplicates | `--REMOVE_DUPLICATES` | off | By default duplicates are only marked. |
 | Remove only optical duplicates | `--REMOVE_SEQUENCING_DUPLICATES` | off | Ignored if all duplicates are removed. |
 
-### Command the pipeline runs (default settings)
+### Script the pipeline runs (default settings)
+The same script for Nextflow and Snakemake; the variables above it are set by the pipeline.
 ```bash
-picard -Xmx24576M MarkDuplicates \
-    --INPUT "${SAMPLE}.bam" \
-    --OUTPUT ${SAMPLE}.md.bam \
-    --METRICS_FILE ${SAMPLE}.md.metrics.txt
+# picard_markduplicates: picard 3.5.0
+PREFIX="${SAMPLE}"
+THREADS=6
+MEMORY_MB=16000
+ARGS=''
+IN_BAM="$OUT/bwa_mem/${SAMPLE}.bam"
+
+picard "-Xmx$(( MEMORY_MB * 8 / 10 ))M" MarkDuplicates $ARGS \
+    --INPUT "$IN_BAM" --OUTPUT "${PREFIX}.md.bam" --METRICS_FILE "${PREFIX}.md.metrics.txt"
 ```
 <!-- generated: end -->
 

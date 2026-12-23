@@ -23,7 +23,7 @@ Maps long reads back to an assembly and reports structural errors (expansions, c
 | Tool licence | MIT |
 | Documentation | https://github.com/ChongLab/Inspector#readme |
 | Publication | https://doi.org/10.1186/s13059-021-02527-4 |
-| Module | [biodatum/inspector](https://github.com/biodatum/nf-modules/tree/9dd18dea4556058aede46fd1782f6568950a4581/modules/biodatum/inspector) |
+| Pipeline step | [inspector](https://github.com/biodatum/biodatum-pipeline-builder/tree/3b34a9b3b3458c0c94ae3d3ddec2417f61d6412f/spec/tools/inspector) |
 
 ### Settings in the builder
 | Setting | Flag | Default | Meaning |
@@ -32,14 +32,21 @@ Maps long reads back to an assembly and reports structural errors (expansions, c
 | Min. contig for assembly errors | `--min_contig_length_assemblyerror` | 1000000 | Contigs checked for large errors. |
 | Min. assembly error size | `--min_assembly_error_size` | 50 | Smaller events are counted as small-scale errors. |
 
-### Command the pipeline runs (default settings)
+### Script the pipeline runs (default settings)
+The same script for Nextflow and Snakemake; the variables above it are set by the pipeline.
 ```bash
-inspector.py \
-    -c "$ASSEMBLY" \
-    -r "$LONG_READS" \
-    --datatype nanopore \
-    -t 8 \
-    -o ${SAMPLE}.inspector
+# inspector: inspector 1.3.1
+PREFIX="${SAMPLE}"
+THREADS=8
+MEMORY_MB=30000
+ARGS=''
+IN_ASSEMBLY="$ASSEMBLY"
+IN_READS="$LONG_READS"
+
+inspector.py -c "$IN_ASSEMBLY" -r "$IN_READS" --datatype nanopore $ARGS -t "$THREADS" -o out
+test -s out/summary_statistics
+for f in summary_statistics structural_error.bed; do cp "out/$f" "${PREFIX}.inspector.$f"; done
+for f in small_scale_error.bed Inspector.log; do [[ ! -e out/$f ]] || cp "out/$f" "${PREFIX}.inspector.$f"; done
 ```
 <!-- generated: end -->
 

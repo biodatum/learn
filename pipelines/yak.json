@@ -2,13 +2,43 @@
   "version": 1,
   "name": "yak-qv",
   "nodes": [
-    { "id": "samples", "type": "samples", "columns": ["reads", "assembly"] },
-    { "id": "kmers", "type": "module", "module": "nf-core/yak/count", "options": { "bloom_bits": 32 } },
-    { "id": "qv", "type": "module", "module": "biodatum/yak/qv", "options": { "min_length": 100000 } }
+    {
+      "id": "samples",
+      "type": "samples",
+      "columns": [
+        "reads",
+        "assembly"
+      ]
+    },
+    {
+      "id": "yak_count",
+      "type": "module",
+      "module": "nf-core/yak/count",
+      "options": {
+        "bloom_bits": 32
+      }
+    },
+    {
+      "id": "yak_qv",
+      "type": "module",
+      "module": "biodatum/yak/qv",
+      "options": {
+        "min_length": 100000
+      }
+    }
   ],
   "edges": [
-    { "from": "samples.reads", "to": "kmers.reads" },
-    { "from": "samples.assembly", "to": "qv.assembly" },
-    { "from": "kmers.yak", "to": "qv.yak" }
+    {
+      "from": "samples.reads",
+      "to": "yak_count.reads"
+    },
+    {
+      "from": "samples.assembly",
+      "to": "yak_qv.assembly"
+    },
+    {
+      "from": "yak_count.yak",
+      "to": "yak_qv.yak"
+    }
   ]
 }

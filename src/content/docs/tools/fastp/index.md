@@ -23,7 +23,7 @@ Trims and filters short (Illumina-type) reads and writes a quality report.
 | Tool licence | MIT |
 | Documentation | https://github.com/OpenGene/fastp |
 | Publication | https://doi.org/10.1093/bioinformatics/bty560 |
-| Module | [nf-core/fastp](https://github.com/nf-core/modules/tree/117f127f95a7626b2f2e400e9e5d50c0858fc52d/modules/nf-core/fastp) |
+| Pipeline step | [fastp](https://github.com/biodatum/biodatum-pipeline-builder/tree/3b34a9b3b3458c0c94ae3d3ddec2417f61d6412f/spec/tools/fastp) |
 
 ### Settings in the builder
 | Setting | Flag | Default | Meaning |
@@ -47,18 +47,36 @@ Trims and filters short (Illumina-type) reads and writes a quality report.
 | Remove duplicates | `--dedup` | off | Drop duplicated reads or pairs. |
 | Disable adapter trimming | `--disable_adapter_trimming` | off | Adapters are trimmed unless this is on. |
 
-### Command the pipeline runs (default settings)
+### Script the pipeline runs (default settings)
+The same script for Nextflow and Snakemake; the variables above it are set by the pipeline.
 ```bash
-fastp \
-    --in1 "$READS_1" \
-    --in2 "$READS_2" \
-    --out1 ${SAMPLE}_R1.fastp.fastq.gz \
-    --out2 ${SAMPLE}_R2.fastp.fastq.gz \
-    --json ${SAMPLE}.fastp.json \
-    --html ${SAMPLE}.fastp.html \
-    --thread 4 \
-    --detect_adapter_for_pe \
-    2> ${SAMPLE}.fastp.log
+# fastp: fastp 1.4.0
+PREFIX="${SAMPLE}"
+THREADS=6
+MEMORY_MB=30000
+ARGS=''
+IN_READS1="$READS_1"
+IN_READS2="$READS_2"
+IN_ADAPTERS=''
+
+# Inputs are linked under the sample name so that reports are labelled with it.
+T=$(( THREADS - 1 )); [[ -z $IN_READS2 ]] || T=$(( THREADS - 2 )); (( T >= 2 )) || T=2   # fastp's reader threads come on top
+adapters=(); [[ -z $IN_ADAPTERS ]] || adapters=(--adapter_fasta "$IN_ADAPTERS")
+
+if [[ -n $IN_READS2 ]]; then
+    ln -s "$(realpath "$IN_READS1")" "${PREFIX}_R1.fastq.gz"
+    ln -s "$(realpath "$IN_READS2")" "${PREFIX}_R2.fastq.gz"
+    reads=(--in1 "${PREFIX}_R1.fastq.gz" --in2 "${PREFIX}_R2.fastq.gz"
+           --out1 "${PREFIX}_R1.fastp.fastq.gz" --out2 "${PREFIX}_R2.fastp.fastq.gz" --detect_adapter_for_pe)
+else
+    ln -s "$(realpath "$IN_READS1")" "${PREFIX}.fastq.gz"
+    reads=(--in1 "${PREFIX}.fastq.gz" --out1 "${PREFIX}.fastp.fastq.gz")
+fi
+
+fastp "${reads[@]}" "${adapters[@]}" \
+    --json "${PREFIX}.fastp.json" --html "${PREFIX}.fastp.html" \
+    --thread "$T" $ARGS \
+    2> >(tee "${PREFIX}.fastp.log" >&2)
 ```
 <!-- generated: end -->
 

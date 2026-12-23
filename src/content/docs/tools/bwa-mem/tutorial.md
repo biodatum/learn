@@ -114,7 +114,7 @@ In the [builder](https://builder.biodatum.io), add these from the list on the le
 | bwa_mem `bam` | picard_markduplicates `bam` |
 | picard_markduplicates `bam` | samtools_index `bam` |
 
-Leave the region and the fraction as they are. Press **Download Nextflow project** and unzip it next to your `align` folder.
+Leave the region and the fraction as they are. Leave **Nextflow** selected, press **Download → Download Project** and unzip it next to your `align` folder.
 
 ### 2. Run it
 ```bash
@@ -132,7 +132,7 @@ samtools view ../align/HG002.bam | md5sum
 The two checksums should be identical: the same alignments. (`samtools view` without `-h` leaves out the header, which records the commands and so differs.)
 
 ### 4. Change the setting in the builder
-Click **bwa_mem**, untick **Use default settings** and set **Min. seed length** to 80. Download, unzip into a new folder and run. `samtools flagstat results/bwa_mem/HG002.bam` should give the numbers of step 7.
+Click **bwa_mem**, untick **Use default settings** and set **Min. seed length** to 80. Download the project again, unzip it into a new folder and run. `samtools flagstat results/bwa_mem/HG002.bam` should give the numbers of step 7.
 
 ## If it fails
 - **The run seems to hang while creating the environment:** `export MAMBA_ALWAYS_YES=true` first.

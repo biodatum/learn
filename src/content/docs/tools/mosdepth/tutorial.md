@@ -80,7 +80,7 @@ chr20	6033595
 ## Part 2: the same steps with Nextflow
 
 ### 1. Build the pipeline
-In the [builder](https://builder.biodatum.io), build the pipeline of the [MarkDuplicates tutorial](/tools/markduplicates/tutorial/) and add **mosdepth**. Connect picard_markduplicates `bam` to mosdepth `bam` and samtools_index `index` to mosdepth `bai`. Click **mosdepth**, untick **Use default settings** and tick **Skip per-base depth**. Download and unzip.
+In the [builder](https://builder.biodatum.io), build the pipeline of the [MarkDuplicates tutorial](/tools/markduplicates/tutorial/) and add **mosdepth**. Connect picard_markduplicates `bam` to mosdepth `bam` and samtools_index `index` to mosdepth `bai`. Click **mosdepth**, untick **Use default settings** and tick **Skip per-base depth**. Press **Download → Download Project** and unzip it.
 
 ### 2. Run it
 ```bash
@@ -91,12 +91,12 @@ nextflow run main.nf -profile test,mamba
 
 ### 3. Compare with part 1
 ```bash
-grep -P '^chr20\t' results/coverage/HG002.mosdepth.summary.txt
+grep -P '^chr20\t' results/mosdepth/HG002.mosdepth.summary.txt
 ```
 This gives the chromosome-wide line of step 3. The pipeline has no region file, so it reports the whole chromosome.
 
 ### 4. Change the setting in the builder
-Set **Exclude SAM flags** of mosdepth to 0, download, unzip into a new folder and run: the `bases` column becomes 6033595, as in step 5.
+Set **Exclude SAM flags** of mosdepth to 0, download the project again, unzip it into a new folder and run: the `bases` column becomes 6033595, as in step 5.
 
 ## If it fails
 - **The run seems to hang while creating the environment:** `export MAMBA_ALWAYS_YES=true` first.

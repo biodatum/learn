@@ -1,50 +1,46 @@
 // Usage: npm run reference
-// Rewrites the generated part of every tool page from the pinned builder's catalogue and the module's meta.yml.
+// Rewrites the generated part of every tool page from the pinned builder (catalogue and tool scripts) and tool-facts.json.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
 // BUILDER_DIR: use a local copy of the builder (for work that is not published yet) instead of the pinned one.
 const builder = process.env.BUILDER_DIR ?? join(root, '.cache', 'builder')
-const { script } = await import(join(builder, 'src/generator/commands.ts'))
-const { loadCatalogue, loadSources } = await import(join(builder, 'src/load.ts'))
+const { commandsOf, commandText } = await import(join(builder, 'src/generator/commands.ts'))
+const { CONVERTED } = await import(join(builder, 'src/generator/spec/convert.ts'))
+const { loadCatalogue } = await import(join(builder, 'src/load.ts'))
+const { loadTools } = await import(join(builder, 'src/load-tools.ts'))
+const { url, commit } = JSON.parse(readFileSync(join(root, 'builder.json'), 'utf8'))
+const facts = JSON.parse(readFileSync(join(root, 'scripts', 'tool-facts.json'), 'utf8'))
 
 const PAGES = ['fastp:nf-core/fastp', 'bwa-mem:nf-core/bwa/mem', 'haplotypecaller:nf-core/gatk4/haplotypecaller', 'yak:biodatum/yak/qv', 'inspector:biodatum/inspector', 'craq:biodatum/craq', 'markduplicates:nf-core/picard/markduplicates', 'mosdepth:nf-core/mosdepth', 'multiqc:nf-core/multiqc'].map((entry) => {
   const [name, module] = entry.split(':')
-  return { module, pipeline: `pipelines/${name}.json`, page: `src/content/docs/tools/${name}/index.md` }
+  return { name, module, pipeline: `pipelines/${name}.json`, page: `src/content/docs/tools/${name}/index.md` }
 })
 
-for (const { module, pipeline, page } of PAGES) {
+for (const { name, module, pipeline, page } of PAGES) {
   const spec = loadCatalogue()[module]
-  const [org] = module.split('/')
-  const meta = readFileSync(join(builder, '.cache', org, 'modules', module, 'meta.yml'), 'utf8')
-  const field = (name: string) =>
-    meta.match(new RegExp(`^ +${name}: (.+)$`, 'm'))?.[1].replace(/^\[?"|"\]?$/g, '') ??
-    meta.match(new RegExp(`^ +${name}:\\n +- "?([^"\\n]+)"?$`, 'm'))?.[1] ?? 'not stated'
-  const doi = field('doi')
-  const source = loadSources()[org]
-  const command: string[] = script(JSON.parse(readFileSync(join(root, pipeline), 'utf8')), loadCatalogue()).split('\n')
-  const start = command.findIndex((line) => line.startsWith('# ') && line.includes(module))
-  // up to the next step, if the pipeline has more
-  const next = command.findIndex((line, i) => i > start && /^# [a-z0-9_]+: /.test(line))
+  const tool = CONVERTED[module].tool
+  const step = commandsOf(JSON.parse(readFileSync(join(root, pipeline), 'utf8')), loadTools()).find((c: any) => c.step.tool.spec.id === tool)
   const options: { label: string; flag: string; default: unknown; help: string }[] = spec.options ?? []
 
   const generated = `| | |
 |---|---|
 | Version | ${spec.version} |
-| Tool licence | ${field('licence')} |
-| Documentation | ${field('documentation')} |
-| Publication | ${doi === 'not stated' ? 'no journal article; see the documentation' : `https://doi.org/${doi}`} |
-| Module | [${module}](${source.url.replace(/\.git$/, '')}/tree/${source.commit}/modules/${module}) |
+| Tool licence | ${facts[name].licence} |
+| Documentation | ${facts[name].documentation} |
+| Publication | ${facts[name].publication} |
+| Pipeline step | [${tool}](${url.replace(/\.git$/, '')}/tree/${commit}/spec/tools/${tool}) |
 
 ### Settings in the builder
 | Setting | Flag | Default | Meaning |
 |---|---|---|---|
 ${options.map((o) => `| ${o.label} | \`${o.flag}\` | ${o.default === false ? 'off' : o.default} | ${o.help} |`).join('\n')}
 
-### Command the pipeline runs (default settings)
+### Script the pipeline runs (default settings)
+The same script for Nextflow and Snakemake; the variables above it are set by the pipeline.
 \`\`\`bash
-${command.slice(start + 1, next < 0 ? undefined : next).join('\n').trim()}
+${commandText(step)}
 \`\`\``
 
   const path = join(root, page)
